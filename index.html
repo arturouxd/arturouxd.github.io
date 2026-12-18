@@ -85,6 +85,19 @@ main.list + .shelfbar{display:none}
 #projects button:focus-visible{outline-offset:-3px}
 #mini .cover{transform-origin:center}
 @media(max-width:480px){.folio{grid-template-columns:minmax(0,1fr) 154px;gap:14px}.asknav{gap:2px}#projects button{font-size:16px;min-height:44px}}
+
+.mailwrap{display:inline-grid;justify-items:center;gap:3px}#changeMail{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#mailbox{position:fixed;inset:auto;margin:0;padding:20px 24px 14px;width:min(350px,94vw);max-height:92dvh;background:#f6f4ed;color:#20211d;border:1px solid #d5d1c6;border-radius:20px;box-shadow:0 16px 50px #201a1026;text-align:left}
+#mailbox::backdrop{background:#221f161f;backdrop-filter:none}
+#mailbox h2{font:400 40px/1 Arial;letter-spacing:-.075em;margin:0}#mailbox h2 em{font:italic 42px Georgia}#mailbox h2:before{content:'✳';color:#e84821;font-size:24px;vertical-align:middle;margin-right:10px}
+#mailbox .mailrow{display:flex;align-items:center;justify-content:space-between}
+#mailclose{font-size:24px;width:44px;margin-right:-10px}
+#copyMail{width:100%;font-size:17px;letter-spacing:-.025em;margin:6px 0 15px;border-bottom:1px solid #ccc9be;min-height:50px}
+#copyMail span:last-child{font:13px Arial}#copyMail:hover,#mailbox .providers a:hover{color:#2539bd}
+#mailbox .cta{display:flex;justify-content:space-between;align-items:center;padding:15px 20px}
+.providers{display:flex;gap:16px;margin-top:8px}.providers a{flex:1;padding:14px 0;text-align:center;font-size:15px}.providers a+a{border-left:1px solid #ccc9be}
+#forgetMail{width:100%;font-size:14px;text-decoration:underline}
+@media(max-width:600px){#mailbox{width:100%;max-width:none;left:0!important;bottom:0!important;top:auto!important;border-radius:24px 24px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}#mailbox::backdrop{background:#17191459}}
 </style>
 <header><a href="#" aria-label="Arturo Gárate home"><b>AG<i>✳</i></b></a><nav><a href="#work">Work</a><button id="about">About</button><a href="#ask">Ask</a><a class=cta href="#contact">Contact ↗</a></nav></header>
 <section><h1>Arturo <em>Gárate</em></h1><p><strong>UX & product designer</strong><br>I help partners and teams turn complex work into clear next steps — in English and Spanish.</p></section>
@@ -98,7 +111,7 @@ main.list + .shelfbar{display:none}
 <div id=contact><div class=row><small>Contact</small><small class=status>Open to roles</small><button id=motion>Ⅱ Pause</button></div>
 <h2 aria-label="Say hello"><span id=phrase><span id=lead>Say</span> <em id=word>Hi!</em></span></h2>
 <div class=outro><p>I’d love to hear what you’re building. Let’s talk UX, AI products or localization in English, Spanish or both.</p>
-<div class=links><a class=cta href="mailto:arturo@elnomad.com">Email Arturo ↗</a><a href="https://www.linkedin.com/in/arturo-garate/">LinkedIn ↗</a><a href="https://github.com/arturouxd">GitHub ↗</a><a href="https://arturouxd.github.io/write-local/">Write Local ↗</a></div></div></div><footer><span>Arturo Gárate &nbsp; © 2026</span><a href="mailto:arturo@elnomad.com">arturo@elnomad.com ↗</a></footer>
+<div class=links><span class=mailwrap><button class=cta id=emailArt aria-haspopup=dialog>Email Arturo ↗</button><button id=changeMail hidden></button></span><a href="https://www.linkedin.com/in/arturo-garate/">LinkedIn ↗</a><a href="https://github.com/arturouxd">GitHub ↗</a><a href="https://arturouxd.github.io/write-local/">Write Local ↗</a></div></div></div><footer><span>Arturo Gárate &nbsp; © 2026</span><a href="mailto:arturo@elnomad.com">arturo@elnomad.com ↗</a></footer>
 <dialog aria-labelledby=title><div class=row><small id=label></small><button class=close aria-label=Close>×</button></div><article></article><nav><button id=back>← All work</button><button id=next></button></nav></dialog>
 <script>
 const $=s=>document.querySelector(s), d=$('dialog'),main=$('main'),reduce=matchMedia('(prefers-reduced-motion: reduce)')
@@ -246,4 +259,29 @@ $('#query').onsubmit=async e=>{
  let usedAI=false
  if(ai&&!missing){let model;try{model=await window.LanguageModel.create();const answer=await model.prompt('Answer in '+(es?'Spanish':'English')+' in two sentences using only this case study. If unsupported, say so and do not invent metrics, credits or clients. Case study: '+p.name+' '+Object.values(facts).join(' ')+' Question: '+question);if(answer){reply=answer;usedAI=true}}catch{ai=false;$('#mode').textContent='Case studies · Local fallback (no AI)'}finally{model&&model.destroy()}}
  if(id===revision){a.textContent=reply;out.replaceChildren(a,sourceNote(i,es,!usedAI));a.scrollIntoView({block:'nearest'})}}
+</script><dialog id=mailbox aria-labelledby=mailtitle>
+<div class=mailrow><h2 id=mailtitle>Let’s <em>talk.</em></h2><button id=mailclose aria-label="Close email options">×</button></div>
+<button class=mailrow id=copyMail aria-label="Copy arturo@elnomad.com"><span>arturo@elnomad.com</span><span role=status><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13H3Q2 13 2 11V4Q2 2 4 2H11Q13 2 13 4V5"/></svg></span></button>
+<a class=cta data-app="Mail">Open my email app <span>↗</span></a>
+<div class=providers><a data-app="Gmail">Gmail ↗</a><a data-app="Outlook">Outlook ↗</a></div>
+<button id=forgetMail hidden>Ask me every time</button></dialog>
+<script>
+;(()=>{
+const box=document.getElementById('mailbox'),addr='arturo@elnomad.com',key='ag-mail-choice',params='to='+encodeURIComponent(addr)+'&subject='+encodeURIComponent('¡Hola Arturo!')
+const urls={Mail:'mailto:'+addr+'?'+params.split('&')[1],Gmail:'https://mail.google.com/mail/?view=cm&fs=1&'+params,Outlook:'https://outlook.live.com/mail/0/deeplink/compose?'+params}
+const get=id=>document.getElementById(id),change=get('changeMail'),forget=get('forgetMail'),copy=get('copyMail'),status=copy.lastElementChild,icon=status.innerHTML
+let origin,choice='',timer
+try{let saved=localStorage.getItem(key);if(Object.hasOwn(urls,saved))choice=saved}catch{}
+function refresh(){change.hidden=forget.hidden=!choice;change.textContent='via '+choice+' · Change'}
+function place(){if(!box.open)return;let r=origin.getBoundingClientRect();box.style.left=Math.max(10,Math.min(innerWidth-box.offsetWidth-10,r.left+r.width/2-box.offsetWidth/2))+'px';box.style.top=Math.max(10,Math.min(innerHeight-box.offsetHeight-10,r.top>box.offsetHeight+16?r.top-box.offsetHeight-12:r.bottom+12))+'px'}
+function showMail(el){origin=el;status.innerHTML=icon;box.showModal();place()}
+for(let a of box.querySelectorAll('[data-app]')){let app=a.dataset.app;a.href=urls[app];if(app!=='Mail'){a.target='_blank';a.rel='noopener noreferrer'}a.onclick=()=>{choice=app;try{localStorage.setItem(key,app)}catch{}box.close();refresh()}}
+document.addEventListener('click',e=>{const el=e.target.closest('#emailArt,a[href="mailto:arturo@elnomad.com"]');if(!el)return;e.preventDefault();if(el.id==='emailArt'&&choice){box.querySelector('[data-app="'+choice+'"]').click()}else showMail(el)})
+change.onclick=()=>showMail(change)
+forget.onclick=()=>{choice='';try{localStorage.removeItem(key)}catch{}refresh();place();copy.focus()}
+get('mailclose').onclick=()=>box.close()
+box.onclick=e=>{let r=box.getBoundingClientRect();if(e.target===box&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))box.close()}
+copy.onclick=async()=>{clearTimeout(timer);try{await navigator.clipboard.writeText(addr);status.textContent='Copied ✓'}catch{let range=document.createRange();range.selectNodeContents(copy.firstElementChild);let s=getSelection();s.removeAllRanges();s.addRange(range);status.textContent='Select & copy'}timer=setTimeout(()=>status.innerHTML=icon,2400)}
+window.addEventListener('resize',place);refresh()
+})()
 </script></html>
