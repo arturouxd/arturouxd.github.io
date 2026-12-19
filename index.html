@@ -241,9 +241,6 @@ motion.onclick=()=>{playing=!playing;sync()}
 document.addEventListener('visibilitychange',sync);sync()
 
 const ASK_ENDPOINT='https://ag-portfolio-ask.onrender.com/ask'
-let ai=false
-async function detect(){try{ai=await window.LanguageModel.availability()==='available'}catch{}}
-detect()
 async function askRemote(question,project){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),45000);
  try{const r=await fetch(ASK_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,project}),signal:ctl.signal});
  const data=await r.json().catch(()=>({}));
@@ -266,7 +263,6 @@ $('#query').onsubmit=async e=>{
  let usedAI=false
  const remote=await askRemote(question,p.name)
  if(remote){reply=remote;usedAI=true}
- else if(ai&&!missing){let model;try{model=await window.LanguageModel.create();const answer=await model.prompt('Answer in '+(es?'Spanish':'English')+' in two sentences using only this case study. If unsupported, say so and do not invent metrics, credits or clients. Case study: '+p.name+' '+Object.values(facts).join(' ')+' Question: '+question);if(answer){reply=answer;usedAI=true}}catch{ai=false;$('#mode').textContent='Case studies · Local fallback (no AI)'}finally{model&&model.destroy()}}
  if(id===revision){a.textContent=reply;out.replaceChildren(a,sourceNote(i,es,!usedAI));a.scrollIntoView({block:'nearest'})}}
 </script><dialog id=mailbox aria-labelledby=mailtitle>
 <div class=mailrow><h2 id=mailtitle>Let’s <em>talk.</em></h2><button id=mailclose aria-label="Close email options">×</button></div>
