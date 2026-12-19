@@ -6,5 +6,5 @@ Email Arturo opens a "Let's talk." popover (bottom sheet on mobile): default mai
 
 Live: https://arturouxd.github.io/
 
-## v6 — AI Ask (held, not pushed)
-Ask box wired to https://ag-portfolio-ask.onrender.com/ask (backend in ag-portfolio-ask folder). Preset questions + local fallback still work if the free server is asleep or not yet deployed. Push only after backend deploy is verified.
+## v8 — El Nomad + ByDesign reader chapters
+El Nomad and ByDesign open as full chapter case studies (challenge, role, research, decisions, outcome, reflection) with chapter jump navigation. Deep links: #el-nomad and #bydesign. AI Ask wired to https://ag-portfolio-ask.onrender.com/ask (backend in ag-portfolio-ask folder); preset/local fallback if the free server is asleep. No Chrome built-in AI fallback.
