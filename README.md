@@ -8,3 +8,6 @@ Live: https://arturouxd.github.io/
 
 ## v11 — Five projects + 16 images
 Minga approved launch (Dec 27, 2026): Flow Cleanrooms added as fifth case, Made of Magic completed, 16 embedded case images with zoom, reader menu, chapter jumps and appendices for Flow Cleanrooms, Made of Magic, ByDesign and El Nomad. Deep links: #write-local, #el-nomad, #bydesign, #made-of-magic, #flow-cleanrooms. Motivity excluded. All v10 content preserved: Option C covers, snowfall, AI Ask endpoint, cafecito, Let's talk email. No Chrome built-in AI fallback.
+
+## v12 — Write Local case study with four visuals
+Minga approved launch (Dec 28, 2026): full Write Local case (challenge/role/research/decisions/outcome/reflection) with four embedded visuals incl. 12-stage pipeline and evaluation, evaluation caveats and proposed pilot wording intact. Built on live v11; other four cases, snowfall, AI Ask, cafecito and Let's talk email preserved.
