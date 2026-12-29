@@ -14,3 +14,6 @@ Minga approved launch (Dec 28, 2026): full Write Local case (challenge/role/rese
 
 ## v13 — AI Fluency credential in footer
 Dec 29, 2026: one footer line added — "Anthropic Claude Academy — AI Fluency: Framework & Foundations (Dec 2026)" linking to the public verification page https://academy.claude.com/verify/360e925ec711c1bd884db1d792d8a40a . Completion badge, not a formal certification. Built on live v12 (byte-identical base); everything else unchanged. Frontend only — no Render/AI Ask deploy needed.
+
+## v14 — Appendix copy becomes the reader copy (pending Arturo's push)
+Dec 29, 2026: El Nomad, ByDesign, Made of Magic and Flow Cleanrooms reader copy replaced with the Google Doc appendix text — seven sections each (Context / Problem / Role and scope / Research / Process / Outcome / What I would do differently) with matching jump links. All 16 case images kept, Write Local unchanged, editorial photo note omitted. Built on live v13 (source blob 32c780349633020d14217b72aa4620b1715a62e1, verified byte-identical to live before packaging; new index.html blob 168453baa7cf78b71ce8d5b2c8b67e9a97619c74). Frontend only — no Render/AI Ask deploy needed.
