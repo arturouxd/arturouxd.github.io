@@ -1,4 +1,4 @@
 # AG Portafolio
 
 Live: https://arturouxd.github.io/
-v17 Ask preset questions (Arturo problem/role/deliverables/learned + resume) wired to AI Ask.
+v18 shelf descriptions rewritten outcome-first from finished case studies.
